@@ -1,0 +1,50 @@
+﻿using Application.Repositories;
+using OrderService.Domain;
+
+namespace Application;
+
+public class OrderService(
+    IOrderRepository repository
+) : IOrderService
+{
+    public Task<MenuItem[]> GetAvailableMenuItemsAsync() => throw new NotImplementedException();
+
+    public async Task<Guid> CreateOrder(ClientInfo client)
+    {
+        var order = Order.CreateEmpty(client);
+        await repository.SaveAsync(order);
+        return order.Id;
+    }
+
+    public async Task AddMenuItem(Guid orderId, MenuItem item)
+    {
+        var order = await repository.FindAsync(orderId);
+        if (order == null)
+        {
+            throw new Exception("Order not found");
+        }
+
+        order.AddMenuItem(item);
+        await repository.SaveAsync(order);
+    }
+
+    public async Task PayOrder(Guid orderId, decimal paidAmount)
+    {
+        var order = await repository.FindAsync(orderId);
+        if (order == null)
+        {
+            throw new Exception("Order not found");
+        }
+
+        order.Approve();
+        var payResult = order.Pay(paidAmount);
+        if (payResult.IsFailure)
+        {
+            throw new Exception($"Оплата не удалась: {payResult.Error}");
+        }
+
+        var orderPaidCommand = payResult.Value;
+
+        await repository.SaveAsync(order);
+    }
+}

@@ -1,7 +1,7 @@
-﻿using Application.Repositories;
+﻿using OrderService.Application.Repositories;
 using OrderService.Domain;
 
-namespace Application;
+namespace OrderService.Application;
 
 public class OrderService(
     IOrderRepository repository
@@ -9,14 +9,14 @@ public class OrderService(
 {
     public Task<MenuItem[]> GetAvailableMenuItemsAsync() => throw new NotImplementedException();
 
-    public async Task<Guid> CreateOrder(ClientInfo client)
+    public async Task<Guid> CreateOrderAsync(ClientInfo client)
     {
         var order = Order.CreateEmpty(client);
         await repository.SaveAsync(order);
         return order.Id;
     }
 
-    public async Task AddMenuItem(Guid orderId, MenuItem item)
+    public async Task AddMenuItemAsync(Guid orderId, MenuItem item)
     {
         var order = await repository.FindAsync(orderId);
         if (order == null)
@@ -28,7 +28,7 @@ public class OrderService(
         await repository.SaveAsync(order);
     }
 
-    public async Task PayOrder(Guid orderId, decimal paidAmount)
+    public async Task PayOrderAsync(Guid orderId, decimal paidAmount)
     {
         var order = await repository.FindAsync(orderId);
         if (order == null)

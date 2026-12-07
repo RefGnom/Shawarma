@@ -1,6 +1,6 @@
 ﻿using OrderService.Domain;
 
-namespace Application.Repositories;
+namespace OrderService.Application.Repositories;
 
 public interface IOrderRepository
 {

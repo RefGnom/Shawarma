@@ -46,6 +46,18 @@ public class Order
         return new OrderPaidCommand(Id);
     }
 
+    public static Order Create(Guid id, State state, ClientInfo client, MenuItem[] items)
+    {
+        var order = new Order
+        {
+            Id = id,
+            State = state,
+            Client = client,
+        };
+        order.items.AddRange(items);
+        return order;
+    }
+
     public static Order CreateEmpty(ClientInfo client)
         => new()
         {

@@ -1,11 +1,10 @@
 ﻿using OrderService.Domain;
 
-namespace Application;
+namespace OrderService.Application;
 
 public interface IOrderService
 {
-    Task<MenuItem[]> GetAvailableMenuItemsAsync();
-    Task<Guid> CreateOrder(ClientInfo client);
-    Task AddMenuItem(Guid orderId, MenuItem item);
-    Task PayOrder(Guid orderId, decimal paidAmount);
+    Task<Guid> CreateOrderAsync(ClientInfo client);
+    Task AddMenuItemAsync(Guid orderId, MenuItem item);
+    Task PayOrderAsync(Guid orderId, decimal payAmount);
 }

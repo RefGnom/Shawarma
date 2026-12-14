@@ -2,9 +2,14 @@
   <Folder Name="/Core/">
     <Project Path="Core/CommonObjects/CommonObjects.csproj" />
   </Folder>
-  <Folder Name="/KitchenService/" />
+  <Folder Name="/KitchenService/">
+    <Project Path="KitchenService/KitchenService.Application/KitchenService.Application.csproj" />
+    <Project Path="KitchenService/KitchenService.Domain/KitchenService.Domain.csproj" />
+    <Project Path="KitchenService/KitchenService.Infrastructure/KitchenService.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/KitchenService/Api/">
     <Project Path="KitchenService/Api/KitchenApi.Models/KitchenApi.Models.csproj" />
+    <Project Path="KitchenService/Api/KitchenApi.Service/KitchenApi.Service.csproj" />
   </Folder>
   <Folder Name="/OrderService/">
     <Project Path="OrderService/OrdersService.Application/OrdersService.Application.csproj" />

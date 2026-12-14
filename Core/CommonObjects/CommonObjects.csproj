@@ -4,12 +4,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <RootNamespace>OrderService.Application</RootNamespace>
-        <OutputType>Library</OutputType>
+        <RootNamespace>Core.CommonObjects</RootNamespace>
     </PropertyGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\Domain\Domain.csproj"/>
-    </ItemGroup>
 
 </Project>

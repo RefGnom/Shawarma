@@ -1,4 +1,4 @@
-﻿namespace CommonObjects.Results;
+﻿namespace Core.CommonObjects.Results;
 
 public class Result<TError>
 {

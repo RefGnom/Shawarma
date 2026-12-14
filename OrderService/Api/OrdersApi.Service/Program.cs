@@ -9,7 +9,10 @@ builder.Services.AddOpenApi()
    .AddScoped<IMenuService, MenuService>()
    .AddScoped<IOrderService, OrderService.Application.OrderService>()
    .AddScoped<IOrderRepository, OrderRepository>()
-   .AddDbContext<OrdersDbContext>(options => options.UseNpgsql("Host=localhost;Port=5433;Database=orders;Username=admin;Password=admin"))
+   .AddDbContext<OrdersDbContext>(options =>
+        options.UseNpgsql("Host=localhost;Port=5433;Database=orders;Username=admin;Password=admin")
+    )
+   .AddSwaggerGen()
    .AddControllers();
 
 var app = builder.Build();
@@ -17,10 +20,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/openapi/v1.json", "OrderService API v1");
-    });
+    app.UseSwaggerUI(options => { options.SwaggerEndpoint("/openapi/v1.json", "OrderService API v1"); });
 }
 
 app.MapControllers();

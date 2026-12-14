@@ -9,7 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Application\Application.csproj" />
+      <ProjectReference Include="..\OrdersService.Application\OrdersService.Application.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace CommonObjects.Results;
+namespace Core.CommonObjects.Results;
 
 public class Result<TValue, TError> : Result<TError>
 {

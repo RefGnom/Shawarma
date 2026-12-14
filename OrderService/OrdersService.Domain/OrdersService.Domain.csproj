@@ -10,7 +10,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\CommonObjects\CommonObjects.csproj" />
+      <ProjectReference Include="..\..\Core\CommonObjects\CommonObjects.csproj" />
     </ItemGroup>
+
 
 </Project>

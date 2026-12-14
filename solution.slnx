@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="Core/CommonObjects/CommonObjects.csproj" />
+  </Folder>
+  <Folder Name="/KitchenService/" />
+  <Folder Name="/KitchenService/Api/">
+    <Project Path="KitchenService/Api/KitchenApi.Models/KitchenApi.Models.csproj" />
+  </Folder>
+  <Folder Name="/OrderService/">
+    <Project Path="OrderService/OrdersService.Application/OrdersService.Application.csproj" />
+    <Project Path="OrderService/OrdersService.Domain/OrdersService.Domain.csproj" />
+    <Project Path="OrderService/OrdersService.Infrastructure/OrdersService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/OrderService/Api/">
+    <Project Path="OrderService/API/OrdersApi.Models/OrdersApi.Models.csproj" />
+    <Project Path="OrderService/API/OrdersApi.Service/OrdersApi.Service.csproj" />
+  </Folder>
+</Solution>

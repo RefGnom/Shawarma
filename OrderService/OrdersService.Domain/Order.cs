@@ -1,4 +1,4 @@
-﻿using CommonObjects.Results;
+﻿using Core.CommonObjects.Results;
 
 namespace OrderService.Domain;
 

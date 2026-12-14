@@ -4,7 +4,7 @@ using OrderService.Application;
 
 namespace OrderService.Api.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/menu-items")]
 [ApiController]
 public class MenuController(
     IMenuService menuService

@@ -6,7 +6,7 @@ using OrderService.Domain;
 
 namespace OrderService.Api.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/orders")]
 [ApiController]
 public class OrdersController(
     IOrderService orderService,

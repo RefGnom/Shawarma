@@ -11,8 +11,9 @@ public class OrderService(
 {
     public async Task<Order> CreateAsync(Guid orderId, MenuItem[] menuItems)
     {
-        var orderNumber = await orderRepository.GetNextNumberAsync();
-        var order = Order.Create(orderId, menuItems, orderNumber);
+        var lastOrderNumber = await orderRepository.GetLastNumberAsync();
+        var orderNumber = lastOrderNumber is null ? 1 : int.Parse(lastOrderNumber.TakeLast(3).ToArray());
+        var order = Order.Create(orderId, menuItems, orderNumber.ToString());
 
         using var transaction = new TransactionScope();
         await orderRepository.SaveAsync(order);

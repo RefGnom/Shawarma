@@ -8,6 +8,7 @@
     <Project Path="KitchenService/KitchenService.Infrastructure/KitchenService.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/KitchenService/Api/">
+    <Project Path="KitchenService/Api/KitchenApi.Client/KitchenApi.Client.csproj" />
     <Project Path="KitchenService/Api/KitchenApi.Models/KitchenApi.Models.csproj" />
     <Project Path="KitchenService/Api/KitchenApi.Service/KitchenApi.Service.csproj" />
   </Folder>

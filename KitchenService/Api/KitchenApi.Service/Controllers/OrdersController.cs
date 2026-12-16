@@ -12,15 +12,29 @@ public class OrdersController(
 ) : ControllerBase
 {
     [HttpPost]
-    public async Task CreateOrderAsync([FromBody] CreateOrderRequest request)
+    public async Task<IActionResult> CreateOrderAsync([FromBody] CreateOrderRequest request)
     {
         var menuItems = await menuService.SelectAsync(request.Items.Select(i => i.NamedId).ToArray());
-        await orderService.CreateAsync(request.OrderId, menuItems);
+        var order = await orderService.CreateAsync(request.OrderId, menuItems);
+
+        return Ok(new OrderNumber { Value = order.Number });
     }
 
     [HttpPost("take-on")]
     public async Task TakeOnAsync([FromBody] TakeOnOrderRequest request)
     {
         await orderService.TakeOnAsync(request.OrderId, request.CookInfo);
+    }
+
+    [HttpPost("cook")]
+    public async Task CookAsync([FromBody] CookOrderRequest request)
+    {
+        await orderService.CookAsync(request.OrderId);
+    }
+
+    [HttpPost("deliver")]
+    public async Task DeliverAsync([FromBody] DeliverOrderRequest request)
+    {
+        await orderService.DeliverAsync(request.OrderId);
     }
 }

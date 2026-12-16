@@ -24,4 +24,24 @@ public class Order(
         CookInfo = cookInfo;
         State = OrderState.InProgress;
     }
+
+    public void Cook()
+    {
+        if (State != OrderState.InProgress)
+        {
+            throw new InvalidOperationException($"Статус заказа не {OrderState.InProgress}");
+        }
+
+        State = OrderState.Done;
+    }
+
+    public void Deliver()
+    {
+        if (State != OrderState.Done)
+        {
+            throw new InvalidOperationException($"Статус заказа не {OrderState.Done}");
+        }
+
+        State = OrderState.Received;
+    }
 }

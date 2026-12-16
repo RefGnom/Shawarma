@@ -31,4 +31,31 @@ public class OrderService(
 
         await orderRepository.SaveAsync(order);
     }
+
+    public async Task CookAsync(Guid orderId)
+    {
+        var order = await orderRepository.FindAsync(orderId);
+        if (order is null)
+        {
+            throw new InvalidOperationException($"Order {orderId} not found");
+        }
+
+        order.Cook();
+
+        await orderRepository.SaveAsync(order);
+    }
+
+    public async Task DeliverAsync(Guid orderId)
+    {
+        var order = await orderRepository.FindAsync(orderId);
+        if (order is null)
+        {
+            throw new InvalidOperationException($"Order {orderId} not found");
+        }
+
+        order.Deliver();
+
+        await orderRepository.SaveAsync(order);
+        await queueRepository.DequeueAsync(order);
+    }
 }

@@ -5,5 +5,5 @@ namespace KitchenApi.Client;
 
 public interface IKitchenApiClient
 {
-    Task<Result<HttpResponseMessage>> CreateOrderAsync(CreateOrderRequest createOrderRequest);
+    Task<Result<OrderNumber, HttpResponseMessage>> CreateOrderAsync(CreateOrderRequest createOrderRequest);
 }

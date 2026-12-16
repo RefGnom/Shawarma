@@ -8,7 +8,7 @@ public class KitchenApiClient : IKitchenApiClient
 {
     private const string host = "http://localhost:5081";
 
-    public async Task<Result<HttpResponseMessage>> CreateOrderAsync(CreateOrderRequest createOrderRequest)
+    public async Task<Result<OrderNumber, HttpResponseMessage>> CreateOrderAsync(CreateOrderRequest createOrderRequest)
     {
         using var client = new HttpClient();
         client.BaseAddress = new Uri(host);
@@ -17,8 +17,17 @@ public class KitchenApiClient : IKitchenApiClient
         httpRequest.Content = JsonContent.Create(createOrderRequest);
 
         using var response = await client.SendAsync(httpRequest);
-        return response.IsSuccessStatusCode
-            ? Result<HttpResponseMessage>.Ok()
-            : response;
+        if (!response.IsSuccessStatusCode)
+        {
+            return response;
+        }
+
+        var orderNumber = await response.Content.ReadFromJsonAsync<OrderNumber>();
+        if (orderNumber != null)
+        {
+            return orderNumber;
+        }
+
+        return response;
     }
 }

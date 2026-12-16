@@ -17,7 +17,7 @@ public class OrdersController(
         var menuItems = await menuService.SelectAsync(request.Items.Select(i => i.NamedId).ToArray());
         var order = await orderService.CreateAsync(request.OrderId, menuItems);
 
-        return Ok(new OrderNumber { Value = order.Number });
+        return Ok(new OrderNumberResponse { Value = order.Number });
     }
 
     [HttpPost("take-on")]

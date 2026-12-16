@@ -8,7 +8,9 @@ public class KitchenApiClient : IKitchenApiClient
 {
     private const string host = "http://localhost:5081";
 
-    public async Task<Result<OrderNumber, HttpResponseMessage>> CreateOrderAsync(CreateOrderRequest createOrderRequest)
+    public async Task<Result<OrderNumberResponse, HttpResponseMessage>> CreateOrderAsync(
+        CreateOrderRequest createOrderRequest
+    )
     {
         using var client = new HttpClient();
         client.BaseAddress = new Uri(host);
@@ -22,7 +24,7 @@ public class KitchenApiClient : IKitchenApiClient
             return response;
         }
 
-        var orderNumber = await response.Content.ReadFromJsonAsync<OrderNumber>();
+        var orderNumber = await response.Content.ReadFromJsonAsync<OrderNumberResponse>();
         if (orderNumber != null)
         {
             return orderNumber;

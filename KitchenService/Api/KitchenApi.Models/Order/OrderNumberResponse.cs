@@ -1,6 +1,6 @@
 ﻿namespace KitchenService.Api.Models.Order;
 
-public class OrderNumber
+public class OrderNumberResponse
 {
     public required string Value { get; init; }
 }

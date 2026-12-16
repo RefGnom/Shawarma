@@ -23,9 +23,9 @@ public static class QueueConverter
             queuedOrder.Order.State switch
             {
                 OrderState.InQueue => OrderStateResponse.InQueue,
-                OrderState.InProgress => OrderStateResponse.InQueue,
-                OrderState.Done => OrderStateResponse.InQueue,
-                OrderState.Received => OrderStateResponse.InQueue,
+                OrderState.InProgress => OrderStateResponse.InProgress,
+                OrderState.Done => OrderStateResponse.Done,
+                OrderState.Received => OrderStateResponse.Received,
                 _ => throw new Exception("Unknown order state"),
             },
             queuedOrder.QueuePosition

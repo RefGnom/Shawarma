@@ -1,7 +1,9 @@
+using Scalar.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi()
-   .AddSwaggerGen()
+builder.Services
+   .AddOpenApi()
    .AddControllers();
 
 var app = builder.Build();
@@ -9,7 +11,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.UseSwaggerUI(options => { options.SwaggerEndpoint("/openapi/v1.json", "KitchenService API v1"); });
+    app.MapScalarApiReference();
 }
 
 app.MapControllers();

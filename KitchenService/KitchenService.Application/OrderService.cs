@@ -1,0 +1,34 @@
+﻿using KitchenService.Application.Repositories;
+using KitchenService.Domain;
+
+namespace KitchenService.Application;
+
+public class OrderService(
+    IOrderRepository orderRepository,
+    IQueueRepository queueRepository
+) : IOrderService
+{
+    public async Task<Order> CreateAsync(Guid orderId, MenuItem[] menuItems)
+    {
+        var orderNumber = await orderRepository.GetNextNumberAsync();
+        var order = Order.Create(orderId, menuItems, orderNumber);
+
+        await orderRepository.SaveAsync(order);
+        await queueRepository.EnqueueAsync(order);
+
+        return order;
+    }
+
+    public async Task TakeOnAsync(Guid orderId, string requestCookInfo)
+    {
+        var order = await orderRepository.FindAsync(orderId);
+        if (order is null)
+        {
+            throw new InvalidOperationException($"Order {orderId} not found");
+        }
+
+        order.TakeOn(requestCookInfo);
+
+        await orderRepository.SaveAsync(order);
+    }
+}

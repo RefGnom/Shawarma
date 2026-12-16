@@ -14,6 +14,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\KitchenService.Application\KitchenService.Application.csproj" />
+      <ProjectReference Include="..\..\KitchenService.Infrastructure\KitchenService.Infrastructure.csproj" />
       <ProjectReference Include="..\KitchenApi.Models\KitchenApi.Models.csproj" />
     </ItemGroup>
 

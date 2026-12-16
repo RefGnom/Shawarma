@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using OrderService.Application;
+using OrderService.Application.Clients;
 using OrderService.Application.Repositories;
 using OrderService.Infrastructure;
 using Scalar.AspNetCore;
@@ -10,6 +11,7 @@ builder.Services.AddOpenApi()
    .AddScoped<IMenuService, MenuService>()
    .AddScoped<IOrderService, OrderService.Application.OrderService>()
    .AddScoped<IOrderRepository, OrderRepository>()
+   .AddScoped<IKitchenClient, KitchenClient>()
    .AddDbContext<OrdersDbContext>(options =>
         options.UseNpgsql("Host=localhost;Port=5433;Database=orders;Username=admin;Password=admin")
     )

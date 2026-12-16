@@ -1,10 +1,12 @@
-﻿using OrderService.Application.Repositories;
+﻿using OrderService.Application.Clients;
+using OrderService.Application.Repositories;
 using OrderService.Domain;
 
 namespace OrderService.Application;
 
 public class OrderService(
-    IOrderRepository repository
+    IOrderRepository repository,
+    IKitchenClient kitchenClient
 ) : IOrderService
 {
     public Task<MenuItem[]> GetAvailableMenuItemsAsync() => throw new NotImplementedException();
@@ -43,8 +45,7 @@ public class OrderService(
             throw new Exception($"Оплата не удалась: {payResult.Error}");
         }
 
-        var orderPaidCommand = payResult.Value;
-
         await repository.SaveAsync(order);
+        await kitchenClient.CreateOrderAsync(order);
     }
 }

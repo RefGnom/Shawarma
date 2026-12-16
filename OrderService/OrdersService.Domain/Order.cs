@@ -30,7 +30,7 @@ public class Order
         return Result<string>.Ok();
     }
 
-    public Result<OrderPaidCommand, string> Pay(decimal paidAmount)
+    public Result<string> Pay(decimal paidAmount)
     {
         if (State != State.Approved)
         {
@@ -43,7 +43,7 @@ public class Order
         }
 
         State = State.Paid;
-        return new OrderPaidCommand(Id);
+        return Result<string>.Ok();
     }
 
     public static Order Create(Guid id, State state, ClientInfo client, MenuItem[] items)

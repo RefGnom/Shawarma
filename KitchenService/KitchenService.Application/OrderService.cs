@@ -1,4 +1,5 @@
-﻿using KitchenService.Application.Repositories;
+﻿using System.Transactions;
+using KitchenService.Application.Repositories;
 using KitchenService.Domain;
 
 namespace KitchenService.Application;
@@ -13,8 +14,10 @@ public class OrderService(
         var orderNumber = await orderRepository.GetNextNumberAsync();
         var order = Order.Create(orderId, menuItems, orderNumber);
 
+        using var transaction = new TransactionScope();
         await orderRepository.SaveAsync(order);
         await queueRepository.EnqueueAsync(order);
+        transaction.Complete();
 
         return order;
     }
@@ -55,7 +58,9 @@ public class OrderService(
 
         order.Deliver();
 
+        using var transaction = new TransactionScope();
         await orderRepository.SaveAsync(order);
         await queueRepository.DequeueAsync(order);
+        transaction.Complete();
     }
 }
